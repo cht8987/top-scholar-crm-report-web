@@ -589,13 +589,69 @@ export default function App() {
           </div>
         </section>
 
-        {/* Section 6: Interactive Enrollment Simulator */}
+        {/* Section 6: Preparation Items */}
+        <section className="glass-panel p-8 rounded-3xl border border-slate-800 space-y-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center space-x-2">
+                <FileCheck2 className="w-6 h-6 text-emerald-400" />
+                <span>六、需要准备的东西</span>
+              </h2>
+              <p className="text-xs text-slate-400 mt-1">为确保系统参数与业务数据无缝对接，在第 1 周内准备好以下资料即可：</p>
+            </div>
+            <span className="text-xs text-emerald-300 bg-emerald-500/20 px-3 py-1 rounded-full font-bold">第 1 周就绪</span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+              <div className="text-xs font-bold text-emerald-300 flex items-center justify-between">
+                <span>19 个班级完整课表</span>
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">教务 / Becky</span>
+              </div>
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                上课星期、时间、任课老师与 Zoom 链接，用于 TS Course 一键笛卡尔积建班与循环排课。
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+              <div className="text-xs font-bold text-teal-300 flex items-center justify-between">
+                <span>最新标准化报价表</span>
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Becky</span>
+              </div>
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                含 JV 合作班独立定价、常规班多科折扣等，录入 TS Package 配套产品库。
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+              <div className="text-xs font-bold text-cyan-300 flex items-center justify-between">
+                <span>佣金结算规则</span>
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Aaron 老师</span>
+              </div>
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                新生与旧生分佣比例、自拓与公司派单差异，用于配置 CommissionService 自动计算。
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+              <div className="text-xs font-bold text-indigo-300 flex items-center justify-between">
+                <span>银行流水 CSV 样例</span>
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Account</span>
+              </div>
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                银行流水导出格式（表头/日期/金额/参考号），用于配置流水自动对账解析器。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 7: Interactive Enrollment Simulator */}
         <section id="simulator" className="glass-panel p-8 rounded-3xl border border-emerald-500/30 space-y-6">
           <div className="flex items-center justify-between">
             <div>
               <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">交互原型演示</span>
               <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center space-x-2">
-                <span>六、期制录单实时算期演示 (Enrollment Simulator)</span>
+                <span>七、期制录单实时算期演示 (Enrollment Simulator)</span>
               </h2>
               <p className="text-xs text-slate-400 mt-1">现场体验销售人员如何在 30 秒内录单一屏完成，系统实时计算准确到期区间</p>
             </div>
