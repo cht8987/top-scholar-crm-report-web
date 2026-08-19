@@ -324,47 +324,109 @@ export default function App() {
               {/* Slide 3: Architecture & Course Creation */}
               {currentSlide === 3 && (
                 <div className="space-y-6 animate-fadeIn">
-                  <div>
-                    <span className="text-xs font-bold text-amber-400 uppercase tracking-wider">{slides[3].tag}</span>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">{slides[3].title}</h2>
-                    <p className="text-xs text-slate-400">{slides[3].subtitle}</p>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-xs font-bold text-amber-400 uppercase tracking-wider">{slides[3].tag}</span>
+                      <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">{slides[3].title}</h2>
+                      <p className="text-xs text-slate-400">{slides[3].subtitle}</p>
+                    </div>
+                    <span className="hidden sm:inline-block text-[11px] px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 font-medium">四大业务流转架构</span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-                    <div className="p-5 rounded-2xl bg-slate-900/80 border border-amber-500/20 space-y-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-xs">01</div>
-                      <h4 className="font-bold text-sm text-white">产品与排课整年</h4>
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        • <strong>TS Course Create</strong>：笛卡尔积批量生成 19 个班，并循环排课 40 堂。<br />
-                        • <strong>TS Package</strong>：管理 5 大产品线配套，期数解绑月份。
-                      </p>
+                  {/* Flow Architecture Diagram (Visualized Interactive Pipeline) */}
+                  <div className="p-4 sm:p-5 rounded-2xl bg-[#090d14] border border-amber-500/25 space-y-4 shadow-inner">
+                    <div className="flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-800 pb-2">
+                      <span className="font-semibold text-amber-300 flex items-center space-x-1.5">
+                        <Layers2 className="w-3.5 h-3.5" />
+                        <span>Top Scholar CRM 核心业务数据流转图 (Graph Pipeline)</span>
+                      </span>
+                      <span className="text-[10px] text-slate-500">端到端期制闭环</span>
                     </div>
 
-                    <div className="p-5 rounded-2xl bg-slate-900/80 border border-amber-500/20 space-y-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-xs">02</div>
-                      <h4 className="font-bold text-sm text-white">一屏极速录单</h4>
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        • <strong>Enrollment 录单</strong>：11 个必填字段，30 秒完成录入。<br />
-                        • 实时回显到期区间（如 2026 第 3 期 ➔ 2027 第 2 期），物理防呆。
-                      </p>
-                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 relative">
+                      {/* Step 1 */}
+                      <div className="p-3.5 rounded-xl bg-slate-900/90 border border-amber-500/20 space-y-2 relative group hover:border-amber-500/50 transition-all">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 font-bold">1. 产品与排课</span>
+                          <span className="text-[10px] text-slate-500 font-mono">STEP 01</span>
+                        </div>
+                        <div className="space-y-1 text-xs">
+                          <div className="font-bold text-white">TS Course Create</div>
+                          <div className="text-[11px] text-slate-400">学段×科目×时段笛卡尔积</div>
+                          <div className="text-[11px] text-amber-300">一键生成 19 个班级与排课</div>
+                        </div>
+                        <div className="pt-1 text-[10px] text-slate-500 border-t border-slate-800">
+                          ➔ TS Package 配套 (解绑月份)
+                        </div>
+                      </div>
 
-                    <div className="p-5 rounded-2xl bg-slate-900/80 border border-amber-500/20 space-y-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-xs">03</div>
-                      <h4 className="font-bold text-sm text-white">财务自动核验</h4>
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        • <strong>Payment Verification</strong>：强制收据上传。<br />
-                        • 导入银行流水 CSV 自动三要素比对，未对账佣金保持锁定。
-                      </p>
-                    </div>
+                      {/* Step 2 */}
+                      <div className="p-3.5 rounded-xl bg-slate-900/90 border border-amber-500/40 glow-amber space-y-2 relative group transition-all">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-bold">2. 销售进单 (核心)</span>
+                          <span className="text-[10px] text-amber-400 font-mono">STEP 02</span>
+                        </div>
+                        <div className="space-y-1 text-xs">
+                          <div className="font-bold text-amber-200">Enrollment 极速录单</div>
+                          <div className="text-[11px] text-slate-300">11 个字段一屏 30 秒搞定</div>
+                          <div className="text-[11px] text-amber-400 font-semibold">期制引擎毫秒级展开区间</div>
+                        </div>
+                        <div className="pt-1 text-[10px] text-slate-400 border-t border-slate-800">
+                          ➔ 物理防呆无重复开课
+                        </div>
+                      </div>
 
-                    <div className="p-5 rounded-2xl bg-slate-900/80 border border-amber-500/20 space-y-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-xs">04</div>
-                      <h4 className="font-bold text-sm text-white">学籍与多维报表</h4>
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        • <strong>Students 学籍中心</strong>：家庭户手机号聚合。<br />
-                        • <strong>Sales Report</strong>：按期数/科目/销售员多维透视，到期前 1~2 期预警。
-                      </p>
+                      {/* Step 3 */}
+                      <div className="p-3.5 rounded-xl bg-slate-900/90 border border-cyan-500/20 space-y-2 relative group hover:border-cyan-500/50 transition-all">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 font-bold">3. 财务与对账</span>
+                          <span className="text-[10px] text-slate-500 font-mono">STEP 03</span>
+                        </div>
+                        <div className="space-y-1 text-xs">
+                          <div className="font-bold text-white">Payment Verification</div>
+                          <div className="text-[11px] text-slate-400">收据强制上传 + 银行流水导入</div>
+                          <div className="text-[11px] text-cyan-300">自动三要素匹配 (金额/日期/单号)</div>
+                        </div>
+                        <div className="pt-1 text-[10px] text-slate-500 border-t border-slate-800">
+                          ➔ 未核验佣金安全锁定
+                        </div>
+                      </div>
+
+                      {/* Step 4 */}
+                      <div className="p-3.5 rounded-xl bg-slate-900/90 border border-indigo-500/20 space-y-2 relative group hover:border-indigo-500/50 transition-all">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 font-bold">4. 学籍与数据</span>
+                          <span className="text-[10px] text-slate-500 font-mono">STEP 04</span>
+                        </div>
+                        <div className="space-y-1 text-xs">
+                          <div className="font-bold text-white">Students & Reports</div>
+                          <div className="text-[11px] text-slate-400">家庭户档案 + 多维透视报表</div>
+                          <div className="text-[11px] text-indigo-300">按期/按科目/按销售员分析</div>
+                        </div>
+                        <div className="pt-1 text-[10px] text-slate-500 border-t border-slate-800">
+                          ➔ 提前 1~2 期续费预警
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Feature Breakdown Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+                    <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-300">
+                      <strong className="text-amber-300 block mb-1">① 笛卡尔积建 19 班</strong>
+                      勾选学段×科目×时段一次生成全校班级，循环排课整年 40 堂。
+                    </div>
+                    <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-300">
+                      <strong className="text-amber-300 block mb-1">② 一屏录单与区间回显</strong>
+                      实时反馈起止期数区间，数据库唯一复合索引防重复录单。
+                    </div>
+                    <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-300">
+                      <strong className="text-cyan-300 block mb-1">③ 银行流水自动对账</strong>
+                      Account 每周导入流水 CSV，杜绝假收据套取佣金风险。
+                    </div>
+                    <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-300">
+                      <strong className="text-indigo-300 block mb-1">④ 家庭户聚合档案</strong>
+                      家长手机聚合多子女就读史，提供可视化续费看板。
                     </div>
                   </div>
                 </div>
@@ -820,12 +882,92 @@ export default function App() {
 
           {/* Section 3: Features */}
           <section className="glass-black-gold p-8 rounded-3xl border border-amber-500/20 space-y-6">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center space-x-2">
-                <span className="w-2.5 h-6 rounded-full bg-amber-400 inline-block" />
-                <span>三、系统核心功能设计（含课程创建与排课）</span>
-              </h2>
-              <p className="text-xs text-slate-400 mt-1">覆盖产品建档、循环排课、一屏录单与财务核验全流程</p>
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center space-x-2">
+                  <span className="w-2.5 h-6 rounded-full bg-amber-400 inline-block" />
+                  <span>三、系统核心功能设计（含课程创建与排课）</span>
+                </h2>
+                <p className="text-xs text-slate-400 mt-1">覆盖产品建档、循环排课、一屏录单与财务核验全流程</p>
+              </div>
+              <span className="hidden sm:inline-block text-xs px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 font-medium">四大业务流转架构</span>
+            </div>
+
+            {/* Visual Pipeline Flowchart matching Mermaid graph */}
+            <div className="p-5 sm:p-6 rounded-2xl bg-[#090d14] border border-amber-500/25 space-y-4 shadow-inner">
+              <div className="flex items-center justify-between text-xs text-slate-400 border-b border-slate-800 pb-2">
+                <span className="font-semibold text-amber-300 flex items-center space-x-1.5">
+                  <Layers2 className="w-4 h-4" />
+                  <span>CRM 核心业务数据流转流程图 (Graph Pipeline)</span>
+                </span>
+                <span className="text-[11px] text-slate-500 font-mono">端到端期制闭环</span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative">
+                {/* Stage 1 */}
+                <div className="p-4 rounded-xl bg-slate-900/90 border border-amber-500/20 space-y-2.5 hover:border-amber-500/50 transition-all">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 font-bold">1. 产品与排课</span>
+                    <span className="text-[10px] text-slate-500 font-mono">STEP 01</span>
+                  </div>
+                  <div className="space-y-1 text-xs">
+                    <div className="font-bold text-white text-sm">TS Course Create</div>
+                    <div className="text-slate-400">学段×科目×时段笛卡尔积</div>
+                    <div className="text-amber-300 font-medium">一键生成 19 个班级与排课</div>
+                  </div>
+                  <div className="pt-2 text-[11px] text-slate-500 border-t border-slate-800">
+                    ➔ TS Package 配套 (解绑月份)
+                  </div>
+                </div>
+
+                {/* Stage 2 */}
+                <div className="p-4 rounded-xl bg-slate-900/90 border border-amber-500/40 glow-amber space-y-2.5 transition-all">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-bold">2. 销售进单 (核心)</span>
+                    <span className="text-[10px] text-amber-400 font-mono">STEP 02</span>
+                  </div>
+                  <div className="space-y-1 text-xs">
+                    <div className="font-bold text-amber-200 text-sm">Enrollment 极速录单</div>
+                    <div className="text-slate-300">11 个字段一屏 30 秒搞定</div>
+                    <div className="text-amber-400 font-semibold">期制引擎毫秒级展开区间</div>
+                  </div>
+                  <div className="pt-2 text-[11px] text-slate-400 border-t border-slate-800">
+                    ➔ 物理防呆无重复开课
+                  </div>
+                </div>
+
+                {/* Stage 3 */}
+                <div className="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/20 space-y-2.5 hover:border-cyan-500/50 transition-all">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 font-bold">3. 财务与对账</span>
+                    <span className="text-[10px] text-slate-500 font-mono">STEP 03</span>
+                  </div>
+                  <div className="space-y-1 text-xs">
+                    <div className="font-bold text-white text-sm">Payment Verification</div>
+                    <div className="text-slate-400">收据强制上传 + 银行流水导入</div>
+                    <div className="text-cyan-300 font-medium">自动三要素匹配 (金额/日期/单号)</div>
+                  </div>
+                  <div className="pt-2 text-[11px] text-slate-500 border-t border-slate-800">
+                    ➔ 未核验佣金安全锁定
+                  </div>
+                </div>
+
+                {/* Stage 4 */}
+                <div className="p-4 rounded-xl bg-slate-900/90 border border-indigo-500/20 space-y-2.5 hover:border-indigo-500/50 transition-all">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 font-bold">4. 学籍与数据</span>
+                    <span className="text-[10px] text-slate-500 font-mono">STEP 04</span>
+                  </div>
+                  <div className="space-y-1 text-xs">
+                    <div className="font-bold text-white text-sm">Students & Reports</div>
+                    <div className="text-slate-400">家庭户档案 + 多维透视报表</div>
+                    <div className="text-indigo-300 font-medium">按期/按科目/按销售员分析</div>
+                  </div>
+                  <div className="pt-2 text-[11px] text-slate-500 border-t border-slate-800">
+                    ➔ 提前 1~2 期续费预警
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
